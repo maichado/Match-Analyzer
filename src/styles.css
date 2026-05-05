@@ -1,0 +1,89 @@
+@import '@fontsource-variable/inter/index.css';
+@import 'tailwindcss';
+
+@variant dark (&:where(.dark, .dark *));
+@variant light (&:where(.light, .light *));
+
+@theme {
+  --color-ma-bg: #05070d;
+  --color-ma-surface: #0b1220;
+  --color-ma-card: rgb(255 255 255 / 0.03);
+  --color-ma-border: rgb(255 255 255 / 0.08);
+  --color-ma-accent: #22c55e;
+  --color-ma-danger: #ef4444;
+  --color-ma-info: #3b82f6;
+  --color-ma-muted: rgb(255 255 255 / 0.55);
+  --font-sans:
+    'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+  --shadow-ma-glow: 0 0 40px rgb(34 197 94 / 0.12);
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  html.dark body {
+    @apply bg-ma-bg text-white font-sans min-h-screen;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -30%, rgb(59 130 246 / 0.08), transparent 55%),
+      radial-gradient(ellipse 90% 60% at 100% 0%, rgb(34 197 94 / 0.06), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  html.light body {
+    @apply bg-zinc-50 text-zinc-900 font-sans min-h-screen;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply border border-ma-border bg-ma-card backdrop-blur-xl;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 12px 48px rgb(0 0 0 / 0.35);
+  }
+
+  html.light .glass-panel {
+    @apply border-zinc-200 bg-white/70 shadow-lg;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 12px 40px rgb(15 23 42 / 0.08);
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, rgb(34 197 94 / 1), rgb(59 130 246 / 1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tilt-hover {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tilt-hover:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-3px);
+    box-shadow: var(--shadow-ma-glow);
+  }
+
+  html.light .tilt-hover:hover {
+    box-shadow: 0 16px 48px rgb(15 23 42 / 0.12);
+  }
+
+  .tap-scale:active {
+    transform: scale(0.98);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+  }
+
+  html.light .scrollbar-thin {
+    scrollbar-color: rgb(15 23 42 / 0.25) transparent;
+  }
+}
